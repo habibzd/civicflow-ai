@@ -1,6 +1,7 @@
 ﻿from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -8,6 +9,13 @@ from app.models import Enquiry
 from app.schemas import EnquiryCreate, EnquiryRead
 
 app = FastAPI(title="CivicFlow AI")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.get("/health")
